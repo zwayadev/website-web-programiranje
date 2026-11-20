@@ -1,0 +1,48 @@
+:root{
+    --bg: #474747;
+    --text: #FFF;
+    --nav: #291004;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: var(--bg);
+}
+
+nav{
+    display: flex;
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    min-height: min(240px, 5vh);
+    min-width: min(320px, 100vw);
+    background: var(--nav);
+}
+
+nav ul{
+    display: flex;
+    gap: max(0.5rem, 20px);
+    text-align: center;
+    align-items: center;
+    margin-right: min(30px, 3rem);
+}
+
+nav ul li{
+    list-style: none;
+}
+
+nav ul a{
+    text-decoration: none;
+    color: var(--text);
+}
+
+nav > h1{
+    display: flex;
+    align-items: center;
+    margin-left: min(30px, 3rem);
+}
