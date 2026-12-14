@@ -1,13 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap');
 
+/*----------------------------------------------------------------------------------  
+    Vazna napomena: clamp velicine su racunate po formuli sa stack overflowa 
+    i iz tog razloga su malo cudne, koriste se zbog skaliranja teksta na razlicitim
+    ekranima
+----------------------------------------------------------------------------------*/
+
+
 /*  Osnovne varijable i velicine za stranicu 
-    i osnovne postavke za body i sve */
+    i osnovne postavke za body i sve elemente */
+
 :root{
     --bg: hsl(256, 33%, 6%);
     --text: #e7dfdd;
     --nav: hsl(256, 33%, 10%);
     --accent: #a239ca;
     --dugmad: #4717f6;
+
 }
 
 *{
@@ -28,11 +37,11 @@ body{
     font-weight: 300;
     min-height: 100vh;
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: 1fr;
     grid-template-areas: 
-    "h h"
-    "m s"
-    "f f";
+    "h"
+    "m"
+    "f";
     grid-template-rows: auto 1fr auto;
 }
 
@@ -40,15 +49,18 @@ body{
 /* Design navigacije */
 header{
     grid-area: h;
+    position: sticky;
+    top: 0;
+    z-index: 2;
 }
 
 nav{
     display: flex;
-    position: sticky;
+    position: relative;
     flex-wrap: wrap;
     justify-content: space-between;
-    min-height: min(240px, 10vh);
-    min-width: min(320px, 100vw);
+    min-height: max(44px, 10vh);
+    min-width: 100%;
     background-color: var(--nav);
     padding: 1% 1%;
     margin: auto;
@@ -61,7 +73,7 @@ nav ul{
     display: flex;
     gap: max(0.5rem, 20px);
     justify-content: center;
-    font-size: min(24px, 2.5rem);
+    font-size: 1.5rem;
     flex-wrap: wrap;
 }
 
@@ -93,7 +105,7 @@ nav img{
 nav ul li > a::after{
     content: "";
     position: absolute;
-    height: 2px;
+    height: 0.125rem;
     width: 0;
     bottom: 0;
     left: 0;
@@ -108,7 +120,7 @@ nav ul li a:hover::after{
 .selected::after{
     content: "";
     position: absolute;
-    height: 2px;
+    height: 0.125rem;
     width: 100%;
     bottom: 0;
     left: 0;
@@ -123,28 +135,38 @@ main{
 
 /*  Dizajn main dijela index stranice*/
 
+
+/*  Dizajn naslova  */
 main .naslov{
     display: flex;
-    flex-wrap: wrap;
-    min-width: min(100vw, 320px);
+    flex-wrap: nowrap;
+    max-width: 100%;
     justify-content: space-around;
     align-items: center;
     padding: 5%;
+    gap: 1.2rem;
+    flex-shrink: 1;
 }
 
 .naslov img{
-    width: max(20vh, 55px);
-    height: max(20vh, 55px);
+    width: clamp(5rem, 25vw, 30vw);
+    height: auto;
+    border-radius: 25px;
+}
+
+.naslov h1{
+    font-size: clamp(1.75rem, 1.295rem + 2.273vw, 3rem);
+}
+
+.naslov p{
+    font-size: clamp(0.75rem, 0.477rem + 1.363vw, 1.5rem);
 }
 
 /*  Specificno dizajniranje elementa koji se samo jednom pojavljuje, losa praksa ali 
     ne smije se style koristiti u html fajlovima    */
 h1 > span{
     color: var(--accent);
-}
-
-aside{
-    grid-area: s;
+    text-shadow: 0px 0px 5px var(--accent);
 }
 
 
@@ -154,9 +176,10 @@ footer{
     display: flex;
     background-color: var(--nav);
     justify-content: space-around;
-    min-width: min(100vw, 320px);
-    padding: 3%;
+    max-width: 100%;
+    padding: clamp(0.6rem, 2.025rem, 2.25rem);
     flex-wrap: wrap;
+    gap: 1rem;
 }
 
 /*  Design anchora lijeve strane    */
@@ -169,9 +192,14 @@ footer .ja a{
     font-weight: 600;
 }
 
+footer a:hover{
+    text-decoration: underline;
+}
+
 /*  Dizajn nav liste sa desne strane*/
 footer li{
     list-style: none;
+    line-height: 1.5rem;
 }
 
 footer li a{
@@ -179,9 +207,7 @@ footer li a{
     color: var(--text);
 }
 
-footer li a:hover{
-    text-decoration: underline;
-}
+
 
 
 
