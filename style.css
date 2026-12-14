@@ -11,18 +11,21 @@
     i osnovne postavke za body i sve elemente */
 
 :root{
+    /*Boje u HSL formatu su convertovane iz HEX formata pomocu VS Code-a*/
     --bg: hsl(256, 33%, 6%);
     --text: #e7dfdd;
     --nav: hsl(256, 33%, 10%);
-    --accent: #a239ca;
+    --accent: hsl(283, 58%, 51%);
     --dugmad: #4717f6;
-
+    --projektibg: hsl(256, 33%, 36%);
+    --textproj: hsl(256, 33%, 5%);;
 }
 
 *{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+    outline: 1px solid pink;
 }
 
 /*  Unaprijed postavljeni focus atributi za sve elemente*/
@@ -148,6 +151,10 @@ main .naslov{
     flex-shrink: 1;
 }
 
+main > h2{
+    padding: 2%;
+}
+
 .naslov img{
     width: clamp(5rem, 25vw, 30vw);
     height: auto;
@@ -163,10 +170,38 @@ main .naslov{
 }
 
 /*  Specificno dizajniranje elementa koji se samo jednom pojavljuje, losa praksa ali 
-    ne smije se style koristiti u html fajlovima    */
+    ne smije se style koristiti u html fajlovima pa se mora ovako   */
 h1 > span{
     color: var(--accent);
     text-shadow: 0px 0px 5px var(--accent);
+}
+/* PROJEKTI NA INDEXU*/
+#projekti{
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    padding: clamp(0.6rem, 2.025rem, 2.25rem);
+    place-items: center;;
+}
+
+.proj-box{
+    display: grid;
+    min-height: clamp(2rem, 40vh, 12rem);
+    position: relative;
+    background-color: var(--projektibg);
+    border-radius: 3%;
+    margin: 2%;
+    padding: 2%;
+    color: var(--textproj);
+    vertical-align: center;
+}
+
+.proj-box img{
+    justify-self: center;
+}
+
+.proj-box p{
+    font-size: clamp(0.25rem, 0.6rem, 1rem);
+    
 }
 
 
@@ -208,7 +243,11 @@ footer li a{
 }
 
 
-
+@media (max-width: 640px){
+    #projekti{
+        grid-template-columns: repeat(3,1fr);
+    }
+}
 
 
 
