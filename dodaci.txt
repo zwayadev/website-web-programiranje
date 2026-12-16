@@ -1,2 +1,4 @@
 Dodatak #1: forkai.html
 Dodatak #2: izgradnja.html
+Dodatak #3: Status poruka nakon submit-anja kontakt forme (uspjesno.html)
+Dodatak #4: "Povratak na vrh" dugme u footer-u

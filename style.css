@@ -434,15 +434,20 @@ main > h2{
 }
 
 .lichess-embed {
+    width: 100%;
     max-width: 70rem;
+    min-width: 0;
     margin: 0 auto;
     padding: 0 2rem;
+    box-sizing: border-box;
 }
 
 .lichess-embed iframe {
     display: block;
     width: 100%;
-    min-height: 30rem;
+    max-width: 100%;
+    min-width: 0;
+    height: clamp(22rem, 65vh, 36rem);
     border: 1px solid var(--projektibg);
     border-radius: 0.75rem;
     background-color: var(--bg);
@@ -617,6 +622,24 @@ footer li a{
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+}
+
+.vrh-dugme{
+    font-size: 1.5rem;
+}
+
+@media (max-width: 640px) {
+    .ai-naslov,
+    .ai-podnaslov,
+    .lichess-embed,
+    .ai-p{
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .lichess-embed iframe {
+        height: 24rem;
+    }
 }
 
 @keyframes proj-box-animacija{
