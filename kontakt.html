@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | Muris Bušatlić</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="shortcut icon" href="./inc/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="./index.html"><img src="./inc/mb-logo.png" alt="Logotip stranice"></a>
+            <ul>
+                <li><span class="selected"><a href="./">Početna</a></span></li>
+                <li><a href="./index.html#projekti">Projekti</a></li>
+                <li><a href="./kontakt.html">Kontakt</a></li>
+                <li><a href="./blog.html">Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="kontakt-box">
+            <h1>Kontakt</h1>
+            <p>Pošaljite upit za saradnju, konsultacije, AI i razvoj igara ili bilo koju drugu temu.</p>
+            <!-- Svjestan sam da je GET metoda ovdje pogresna, medjutim POST vraca 405 error zato sto je 
+             uspjesno.html static fajl, a stvarno sam htio da ima neki status message na stranici, a tesko je bez js-a tako da
+             sam morao ovako. -->
+            <form action="./uspjesno.html" method="get">
+                <fieldset>
+                    <legend>Kontakt forma</legend>
+
+                    <div class="polje">
+                        <label for="ime">Ime i prezime</label>
+                        <input type="text" id="ime" name="ime" required>
+                    </div>
+
+                    <div class="polje">
+                        <label for="email">E-mail adresa</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="polje">
+                        <label for="razlog">Razlog javljanja</label>
+                        <select id="razlog" name="razlog">
+                            <option value="saradnja">Saradnja ili projekat</option>
+                            <option value="nastava">Nastava i konsultacije</option>
+                            <option value="igre-ai">Upit za AI ili razvoj igara</option>
+                            <option value="bugovi">Prijava bug-ova</option>
+                            <option value="ostalo">Ostalo</option>
+                        </select>
+                    </div>
+                    <fieldset>
+                        <legend>Za studente</legend>
+                        <div class="polje">
+                            <label for="indeks">Broj indeksa</label>
+                            <input type="number" id="indeks" name="indeks" min="1000" max="9999">
+                        </div>
+                        
+                        <div class="polje">
+                            <label for="predmet">Predmet za koji je vezan upit</label>
+                            <input type="text" id="predmet" name="predmet">
+                        </div>
+
+                    </fieldset>
+                    <div class="polje">
+                        <p>Želite li odgovor?</p>
+                        <div class="opcije">
+                            <input type="radio" id="odgovor-da" name="odgovor" value="da" checked>
+                            <label for="odgovor-da">Da, putem e-maila</label>
+
+                            <input type="radio" id="odgovor-ne" name="odgovor" value="ne">
+                            <label for="odgovor-ne">Nije potreban odgovor</label>
+                        </div>
+                    </div>
+
+                    <div class="polje">
+                        <label for="poruka">Poruka</label>
+                        <textarea id="poruka" name="poruka" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit">Pošalji poruku</button>
+                </fieldset>                
+            </form>
+        </section>
+    </main>
+    <footer>
+        <div class="ja">
+            <p>&copy; doc. Dr. Muris Bušatlić, Prirodno-Matematički Fakultet Sarajevo, 2036.</p>
+            <p>Za kodiranje ove stranice nije korišten nijedan generativni niti bilo koji drugi AI model!</p>
+            <p>SVG Fotografije preuzete sa <a href="https://svgrepo.com">svgrepo.com</a></p>
+        </div>
+        <div class="nav">
+            <ul>
+                <li><a href="./">Početna</a></li>
+                <li><a href="#projekti">Projekti</a></li>
+                <li><a href="./kontakt.html">Kontakt</a></li>
+                <li><a href="./blog.html">Blog</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>
