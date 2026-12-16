@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Početna | Muris Bušatlić</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="../style.css">
     <link rel="shortcut icon" href="./inc/favicon.ico" type="image/x-icon">
 </head>
 <body>
@@ -20,12 +20,44 @@
         </nav>
     </header>
     <main>
-        <div class="izgradnja">
-            <h1>Woah there time traveler!</h1>
-            <h2>Ova stranica je još u izgradnji, kraj radova je predviđen za:</h2>
-            <iframe src="https://free.timeanddate.com/countdown/iaq2aiaf/n691/cf12/cm0/cu4/ct0/cs0/ca0/co0/cr0/ss0/cace7dfdd/cpc000/pct/tcfff/fs300/szw576/szh243/iso2036-12-19T00:00:00" allowtransparency="true" frameborder="0" width="712" height="156"></iframe>
-            <p>Counter preuzet sa: <a href="https://www.timeanddate.com/clocks/freecountdown.html">timeanddate.com</a></p>
-        </div>
+        <article class="clanak">
+        <h1 class="blog-naslov">Šta nas razvoj video igara uči o arhitekturi softvera</h1>
+        <p class="datum">22.09.2036.</p>
+        <p class="sadrzaj">Svaki put kada radim na novoj igri — bilo da je riječ o sportskom menadžeru poput FM OSX ili manjem eksperimentalnom projektu za itch.io — podsjetim se koliko je game loop nemilosrdan test za arhitekturu programa. Za razliku od klasičnih aplikacija koje čekaju korisnikov klik, igra mora u svakom frame-u ažurirati state svijeta, fiziku, pravila i rendering na ekranu bez zastoja.
+Takav način razmišljanja direktno pomaže i izvan industrije igara. Kad jednom naučite odvojiti logiku simulacije od prikaza i održavati state sistema čistim i determinističkim, lakše pišete i web aplikacije, i simulacije, i alate za učenje. Zato i dalje držim pravilo da svaku zanimljivu ideju iz matematike ili programiranja prvo pokušam pretvoriti u malu igru.</p>
+            </article>
+            <section class="komentari">
+                <h2 id="komentari-naslov">Komentari (2)</h2>
+                <form class="komentar-forma" action="#" method="post">
+                    <h3>Ostavi komentar</h3>
+                    <div class="polje">
+                        <label for="ime-komentatora">Ime i prezime</label>
+                        <input type="text" id="ime-komentatora" name="ime" required placeholder="Vaše ime">
+                    </div>
+                    <div class="polje">
+                        <label for="tekst-komentara">Komentar</label>
+                        <textarea id="tekst-komentara" name="komentar" rows="4" required placeholder="Napišite vaše mišljenje ili pitanje..."></textarea>
+                    </div>
+                    <button type="submit" class="komentar-dugme">Objavi komentar</button>
+                </form>
+
+                <article class="komentar">
+                    <div class="komentar-content">
+                        <h3>Minel Selman</h3>
+                        <p class="komentar-datum">03.10.2036.</p>
+                    </div>
+                    <p>Bravo!</p>
+                </article>
+
+                <article class="komentar">
+                    <div class="komentar-content">
+                        <h3>Kerim Dugonjić</h3>
+                        <p class="komentar-datum">05.10.2036.</p>
+                    </div>
+                    <p>Kako mogu pristupiti ovome?</p>
+                </article>
+
+        </section>
     </main>
     <footer>
         <div class="ja">

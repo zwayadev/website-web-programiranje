@@ -185,6 +185,109 @@ main > h2{
     line-height: 1.6;
 }
 
+
+
+/*  Specificno dizajniranje elementa koji se samo jednom pojavljuje, losa praksa ali 
+    ne smije se style koristiti u html fajlovima pa se mora ovako   */
+h1 > span{
+    color: var(--accent);
+    text-shadow: 0px 0px 5px var(--accent);
+}
+
+/* PROJEKTI NA INDEXU*/
+#projekti{
+    scroll-margin-top: 10rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+#projekti > a{
+    display: block;
+    border-radius: 0.75rem;
+}
+
+.proj-box{
+    display: grid;
+    align-content: start;
+    gap: 0.65rem;
+    height: 100%;
+    position: relative;
+    background-color: var(--projektibg);
+    color: var(--text);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--projekti-border);
+}
+
+.proj-box:hover, .proj-box a:focus{
+    animation: proj-box-animacija 0.1s ease-in;
+    box-shadow: 0px 3px 10px var(--text);
+    bottom: 3px;
+}
+
+.proj-box img{
+    justify-self: center;
+}
+
+
+/* Info sekcija index.html fajla*/
+.info{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2rem;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.info-box{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.info-box iframe{
+    flex: 1;
+    width: 100%;
+    min-height: 18rem;
+    border: 0;
+    border-radius: 0.75rem;
+}
+
+.info-raspored table{
+    flex: 1;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.info-raspored caption{
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.75rem;
+    background-color: var(--projektibg);
+    color: var(--text);
+}
+
+.info-raspored th, .info-raspored td{
+    padding: 0.5rem 0.4rem;
+    text-align: left;
+}
+
+.info-raspored tr{
+    background-color: var(--text);
+    color: var(--projektibg);
+}
+
+.info-raspored tbody tr:nth-child(odd){
+    background-color: var(--projektibg);
+    color: var(--text);
+}
 /*Dizajn za izgradnja.html*/
 .izgradnja{
     text-align: center;
@@ -479,106 +582,159 @@ main > h2{
     outline-offset: 2px;
 }
 
-/*  Specificno dizajniranje elementa koji se samo jednom pojavljuje, losa praksa ali 
-    ne smije se style koristiti u html fajlovima pa se mora ovako   */
-h1 > span{
-    color: var(--accent);
-    text-shadow: 0px 0px 5px var(--accent);
-}
-
-/* PROJEKTI NA INDEXU*/
-#projekti{
-    scroll-margin-top: 10rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: 1rem;
-    max-width: 70rem;
+/* Dizajn pojedinacnih blog postova unutar blog foldera*/
+.clanak{
+    max-width: 52rem;
     margin: 0 auto;
-    padding: 2rem;
-}
-
-#projekti > a{
-    display: block;
-    border-radius: 0.75rem;
-}
-
-.proj-box{
-    display: grid;
-    align-content: start;
-    gap: 0.65rem;
-    height: 100%;
-    position: relative;
-    background-color: var(--projektibg);
+    padding: 2rem 2rem 1.5rem;
     color: var(--text);
+}
+
+.clanak .blog-naslov{
+    max-width: none;
+    padding-bottom: 0.75rem;
+    line-height: 1.25;
+}
+
+.datum{
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    opacity: 0.85;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--nav);
+}
+
+.sadrzaj{
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    line-height: 1.75;
+}
+
+.komentari{
+    max-width: 52rem;
+    margin: 0 auto 3rem;
+    padding: 1.5rem 2rem 0;
+    border-top: 1px solid var(--nav);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    color: var(--text);
+}
+
+.komentari > h2{
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+}
+
+.komentar{
+    padding: 1.25rem 1.5rem;
+    background-color: var(--projektibg);
+    border: 1px solid var(--nav);
     border-radius: 0.75rem;
-    padding: 1.25rem;
-    border: 1px solid var(--projekti-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
 }
 
-.proj-box:hover, .proj-box a:focus{
-    animation: proj-box-animacija 0.1s ease-in;
-    box-shadow: 0px 3px 10px var(--text);
-    bottom: 3px;
+.komentar-content{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
 }
 
-.proj-box img{
-    justify-self: center;
+.komentar-content h3{
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
 }
 
-
-/* Info sekcija index.html fajla*/
-.info{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 2rem;
-    max-width: 70rem;
-    margin: 0 auto;
-    padding: 2rem;
+.komentar-datum{
+    font-size: 0.85rem;
+    opacity: 0.8;
 }
 
-.info-box{
+.komentar > p{
+    line-height: 1.6;
+}
+
+.komentar-forma{
+    margin-top: 0.5rem;
+    padding: 1.5rem;
+    background-color: var(--projektibg);
+    border: 1px solid var(--nav);
+    border-radius: 0.75rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    min-width: 0;
 }
 
-.info-box iframe{
-    flex: 1;
-    width: 100%;
-    min-height: 18rem;
-    border: 0;
-    border-radius: 0.75rem;
+.komentar-forma h3{
+    font-size: 1.15rem;
 }
 
-.info-raspored table{
-    flex: 1;
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.875rem;
+.komentar-forma .polje{
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
 }
 
-.info-raspored caption{
-    font-size: 1rem;
+.komentar-forma label{
     font-weight: 600;
-    padding: 0.75rem;
-    background-color: var(--projektibg);
+}
+
+.komentar-forma input, .komentar-forma textarea{
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    background-color: var(--bg);
     color: var(--text);
+    border: 1px solid var(--nav);
+    border-radius: 0.5rem;
+    font: inherit;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease;
 }
 
-.info-raspored th, .info-raspored td{
-    padding: 0.5rem 0.4rem;
-    text-align: left;
+.komentar-forma input{
+    min-height: 44px;
 }
 
-.info-raspored tr{
-    background-color: var(--text);
-    color: var(--projektibg);
+.komentar-forma textarea{
+    resize: vertical;
 }
 
-.info-raspored tbody tr:nth-child(odd){
-    background-color: var(--projektibg);
+.komentar-forma input:focus, .komentar-forma textarea:focus{
+    outline: 0.2rem solid var(--accent);
+    outline-offset: 0.1rem;
+    border-color: var(--accent);
+}
+
+.komentar-dugme{
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0.65rem 1.4rem;
+    background-color: var(--dugmad);
     color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: 0.5rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.komentar-dugme:hover{
+    background-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.komentar-dugme:focus {
+    outline: 0.2rem solid var(--accent);
+    outline-offset: 0.15rem;
+    background-color: var(--accent);
 }
 
 /*  Footer design   */
@@ -639,6 +795,21 @@ footer li a{
 
     .lichess-embed iframe {
         height: 24rem;
+    }
+
+    .clanak,
+    .komentari {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .komentar,
+    .komentar-forma {
+        padding: 1.1rem;
+    }
+
+    .komentar-dugme {
+        width: 100%;
     }
 }
 
